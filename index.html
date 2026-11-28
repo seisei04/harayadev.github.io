@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haraya Dev</title>
+<meta name="description" content="Haraya Dev is a freelance team building games, mobile apps and websites in General Santos City.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: dark navy page matching the logo, hero with logo beside the headline, then services, projects, team, process, contact. Single dark theme by choice. */
+:root{
+  --bg:#010125;
+  --surface:#0b0b3a;
+  --surface-2:#12124d;
+  --ink:#eef2ff;
+  --muted:#a9b2d6;
+  --blue:#4a8df0;
+  --gold:#f6b64a;
+  --line:#25255f;
+  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:"DM Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;position:relative;color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--font-display);line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,7vw,4.8rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.25rem;font-weight:700}
+p{margin:0}
+.lede{font-size:1.15rem;color:var(--muted);max-width:60ch}
+
+header.nav{position:sticky;top:0;z-index:5;background:rgba(1,1,37,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:800;font-size:1.15rem;text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:8px}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:500;color:var(--muted)}
+nav a:hover{color:var(--gold)}
+
+.hero{padding:56px 0 48px;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center}
+.hero h1 span{color:var(--gold)}
+.hero .lede{margin-top:20px}
+.hero img{width:100%;max-width:420px;justify-self:center;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 52%,transparent 71%);mask-image:radial-gradient(circle at 50% 50%,#000 52%,transparent 71%)}
+.cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--gold)}
+.btn.primary{background:var(--gold);color:#1a1230}
+.btn.ghost{color:var(--gold)}
+.btn:hover{transform:translateY(-1px)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;border-top:1px solid var(--line);padding:24px 0 8px}
+.facts b{display:block;font-family:var(--font-display);font-size:2rem;color:var(--gold);font-variant-numeric:tabular-nums}
+.facts span{color:var(--muted);font-size:.95rem}
+
+section{padding:64px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;flex-direction:column;gap:10px;margin-bottom:36px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.card .tag{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.card p{color:var(--muted)}
+
+.project{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;margin-bottom:48px}
+.project:nth-child(even) .thumb{order:2}
+.thumb{aspect-ratio:4/3;border-radius:18px;border:1px solid var(--line);overflow:hidden;background:var(--surface)}
+.thumb svg,.thumb img{width:100%;height:100%;display:block;object-fit:cover}
+.project .meta{display:flex;flex-direction:column;gap:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:.82rem;font-weight:500;padding:3px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.chip.hot{border-color:var(--gold);color:var(--gold)}
+.project p{color:var(--muted)}
+
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.member{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.avatar{position:relative;width:112px;height:112px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--gold));color:#0a0a30;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:1.8rem;margin-bottom:8px;overflow:hidden;border:3px solid var(--gold)}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.role{color:var(--gold);font-weight:700;font-size:.95rem}
+.member ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:.95rem;display:flex;flex-direction:column;gap:4px}
+.shared{margin-top:20px;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.shared h3{font-size:1.05rem;margin-bottom:8px}
+.shared ul{margin:0;padding-left:18px;color:var(--muted);display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 24px}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;border-top:3px solid var(--blue);padding-top:14px}
+.steps li::before{content:"0" counter(s);font-family:var(--font-display);font-weight:800;color:var(--gold);display:block;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.steps p{color:var(--muted);font-size:.97rem;margin-top:4px}
+
+.contact{background:linear-gradient(135deg,#14146a,#0b0b3a);border:1px solid var(--line);border-radius:22px;padding:44px 32px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.contact p{color:var(--muted)}
+.contact .alt{display:flex;gap:12px 28px;flex-wrap:wrap;font-weight:500}
+.contact .alt b{color:var(--gold);font-weight:700}
+footer{padding:32px 0 48px;color:var(--muted);font-size:.9rem}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:36px}
+  .hero img{max-width:260px;order:-1;justify-self:start}
+  .project{grid-template-columns:1fr}
+  .project:nth-child(even) .thumb{order:0}
+  nav ul{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+
+/* Background: glows, two star layers (one twinkles), orbit ring behind the hero logo, sparkle before section titles */
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(900px 600px at 85% -5%,rgba(74,141,240,.28),transparent 60%),
+    radial-gradient(700px 500px at -10% 40%,rgba(246,182,74,.14),transparent 60%),
+    radial-gradient(800px 600px at 60% 105%,rgba(74,141,240,.20),transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Ccircle cx='73' cy='296' r='0.8' fill='%23a9c4ff' fill-opacity='0.35'/%3E%3Ccircle cx='258' cy='394' r='1.6' fill='%23a9c4ff' fill-opacity='0.9'/%3E%3Ccircle cx='408' cy='112' r='0.8' fill='%23a9c4ff' fill-opacity='0.35'/%3E%3Ccircle cx='462' cy='432' r='1.6' fill='%23a9c4ff' fill-opacity='0.35'/%3E%3Ccircle cx='361' cy='233' r='1.2' fill='%23ffffff' fill-opacity='0.35'/%3E%3Ccircle cx='466' cy='167' r='0.8' fill='%23ffffff' fill-opacity='0.35'/%3E%3Ccircle cx='337' cy='282' r='0.8' fill='%23a9c4ff' fill-opacity='0.5'/%3E%3Ccircle cx='501' cy='221' r='0.8' fill='%23ffffff' fill-opacity='0.9'/%3E%3Ccircle cx='485' cy='258' r='1' fill='%23a9c4ff' fill-opacity='0.5'/%3E%3Ccircle cx='351' cy='117' r='1.6' fill='%23a9c4ff' fill-opacity='0.35'/%3E%3Ccircle cx='218' cy='433' r='0.8' fill='%23ffffff' fill-opacity='0.7'/%3E%3Ccircle cx='66' cy='385' r='1.2' fill='%23a9c4ff' fill-opacity='0.5'/%3E%3Ccircle cx='160' cy='150' r='1.6' fill='%23a9c4ff' fill-opacity='0.35'/%3E%3Ccircle cx='250' cy='129' r='1.6' fill='%23a9c4ff' fill-opacity='0.5'/%3E%3Ccircle cx='192' cy='285' r='1.2' fill='%23ffffff' fill-opacity='0.9'/%3E%3Ccircle cx='344' cy='265' r='0.8' fill='%23ffffff' fill-opacity='0.9'/%3E%3Ccircle cx='194' cy='255' r='0.8' fill='%23a9c4ff' fill-opacity='0.35'/%3E%3Ccircle cx='162' cy='365' r='1.6' fill='%23ffffff' fill-opacity='0.5'/%3E%3Ccircle cx='262' cy='121' r='0.8' fill='%23ffffff' fill-opacity='0.5'/%3E%3Ccircle cx='212' cy='268' r='1.2' fill='%23a9c4ff' fill-opacity='0.9'/%3E%3Ccircle cx='470' cy='142' r='0.8' fill='%23a9c4ff' fill-opacity='0.5'/%3E%3Ccircle cx='270' cy='403' r='1' fill='%23a9c4ff' fill-opacity='0.35'/%3E%3Ccircle cx='251' cy='450' r='1.2' fill='%23ffffff' fill-opacity='0.9'/%3E%3Ccircle cx='253' cy='421' r='1.2' fill='%23a9c4ff' fill-opacity='0.7'/%3E%3Ccircle cx='5' cy='280' r='1.2' fill='%23a9c4ff' fill-opacity='0.35'/%3E%3Ccircle cx='416' cy='122' r='1' fill='%23ffffff' fill-opacity='0.35'/%3E%3Ccircle cx='413' cy='287' r='1.2' fill='%23ffffff' fill-opacity='0.35'/%3E%3Ccircle cx='47' cy='449' r='0.8' fill='%23a9c4ff' fill-opacity='0.35'/%3E%3Ccircle cx='391' cy='391' r='1.2' fill='%23ffffff' fill-opacity='0.7'/%3E%3Ccircle cx='61' cy='413' r='1' fill='%23a9c4ff' fill-opacity='0.7'/%3E%3Ccircle cx='40' cy='90' r='1' fill='%23a9c4ff' fill-opacity='0.5'/%3E%3Ccircle cx='341' cy='144' r='1.2' fill='%23a9c4ff' fill-opacity='0.7'/%3E%3Ccircle cx='259' cy='247' r='0.8' fill='%23ffffff' fill-opacity='0.7'/%3E%3Ccircle cx='202' cy='180' r='1.6' fill='%23ffffff' fill-opacity='0.7'/%3E%3Cpath d='M75 144Q75 149 80 149Q75 149 75 154Q75 149 70 149Q75 149 75 144Z' fill='%23f6b64a' fill-opacity='.8'/%3E%3Cpath d='M330 236Q330 241 335 241Q330 241 330 246Q330 241 325 241Q330 241 330 236Z' fill='%23f6b64a' fill-opacity='.8'/%3E%3Cpath d='M135 22Q135 29 142 29Q135 29 135 36Q135 29 128 29Q135 29 135 22Z' fill='%23f6b64a' fill-opacity='.8'/%3E%3C/svg%3E");background-size:auto,auto,auto,520px 520px}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380'%3E%3Ccircle cx='170' cy='82' r='1.6' fill='%234a8df0' fill-opacity='0.35'/%3E%3Ccircle cx='42' cy='279' r='0.8' fill='%23f6b64a' fill-opacity='0.35'/%3E%3Ccircle cx='264' cy='114' r='0.8' fill='%23ffffff' fill-opacity='0.9'/%3E%3Ccircle cx='219' cy='40' r='1' fill='%23ffffff' fill-opacity='0.9'/%3E%3Ccircle cx='35' cy='294' r='0.8' fill='%23ffffff' fill-opacity='0.35'/%3E%3Ccircle cx='300' cy='304' r='1.6' fill='%23ffffff' fill-opacity='0.5'/%3E%3Ccircle cx='28' cy='290' r='1' fill='%23f6b64a' fill-opacity='0.9'/%3E%3Ccircle cx='78' cy='281' r='0.8' fill='%234a8df0' fill-opacity='0.7'/%3E%3Ccircle cx='291' cy='354' r='1' fill='%23ffffff' fill-opacity='0.5'/%3E%3Ccircle cx='195' cy='54' r='0.8' fill='%234a8df0' fill-opacity='0.35'/%3E%3Ccircle cx='321' cy='110' r='1.6' fill='%234a8df0' fill-opacity='0.9'/%3E%3Ccircle cx='165' cy='243' r='1.6' fill='%23f6b64a' fill-opacity='0.7'/%3E%3Ccircle cx='132' cy='97' r='1' fill='%23ffffff' fill-opacity='0.7'/%3E%3Ccircle cx='273' cy='258' r='1.2' fill='%234a8df0' fill-opacity='0.9'/%3E%3Ccircle cx='152' cy='316' r='0.8' fill='%23ffffff' fill-opacity='0.9'/%3E%3Ccircle cx='89' cy='180' r='1' fill='%23f6b64a' fill-opacity='0.9'/%3E%3Ccircle cx='25' cy='347' r='0.8' fill='%234a8df0' fill-opacity='0.7'/%3E%3Ccircle cx='179' cy='360' r='1.2' fill='%234a8df0' fill-opacity='0.9'/%3E%3Cpath d='M316 248Q316 253 321 253Q316 253 316 258Q316 253 311 253Q316 253 316 248Z' fill='%23f6b64a' fill-opacity='.8'/%3E%3Cpath d='M67 151Q67 158 74 158Q67 158 67 165Q67 158 60 158Q67 158 67 151Z' fill='%23f6b64a' fill-opacity='.8'/%3E%3Cpath d='M360 48Q360 53 365 53Q360 53 360 58Q360 53 355 53Q360 53 360 48Z' fill='%23f6b64a' fill-opacity='.8'/%3E%3C/svg%3E");background-size:380px 380px;animation:twinkle 6s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.25}to{opacity:.9}}
+.hero{position:relative}
+.hero::before{content:"";position:absolute;right:-60px;top:6%;width:560px;height:200px;border:3px solid rgba(246,182,74,.35);border-radius:50%;transform:rotate(-22deg);pointer-events:none}
+.hero::after{content:"";position:absolute;right:30px;top:0;width:620px;height:260px;border:1px solid rgba(74,141,240,.35);border-radius:50%;transform:rotate(-22deg);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.sec-head h2::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.35em;background:var(--gold);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);vertical-align:.02em}
+section{background:linear-gradient(180deg,rgba(1,1,37,.0),rgba(1,1,37,.35))}
+section:nth-of-type(even){background:linear-gradient(180deg,rgba(18,18,77,.28),rgba(1,1,37,.0))}
+@media (max-width:760px){.hero::before,.hero::after{display:none}}
+@media (prefers-reduced-motion:reduce){body::after{animation:none;opacity:.6}}
+
+/* Responsive refinements */
+html,body{overflow-x:clip}
+.hero{overflow:visible}
+img{max-width:100%}
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr 1fr;gap:20px}
+  .project{gap:24px}
+  section{padding:52px 0}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .nav .wrap{min-height:0;padding-top:10px;padding-bottom:10px;gap:8px}
+  nav{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  nav a{font-size:.95rem}
+  nav ul{flex-wrap:nowrap;gap:16px;white-space:nowrap;padding-bottom:2px}
+  .hero{grid-template-columns:1fr;padding:28px 0 32px}
+  .hero img{justify-self:start}
+  .hero img{max-width:200px}
+  .lede{font-size:1.05rem}
+  .cta .btn{flex:1 1 auto;text-align:center}
+  .facts{grid-template-columns:repeat(2,1fr);gap:20px 16px}
+  .facts b{font-size:1.7rem}
+  section{padding:44px 0}
+  .sec-head{margin-bottom:24px}
+  .project{margin-bottom:36px}
+  .team,.cards{grid-template-columns:1fr}
+  .member{flex-direction:column}
+  .contact{padding:32px 20px;border-radius:18px}
+  .contact .alt{flex-direction:column;gap:8px}
+  .steps{grid-template-columns:1fr 1fr;gap:20px 16px}
+}
+@media (max-width:420px){
+  h1{font-size:2.3rem}
+  .steps{grid-template-columns:1fr}
+  .brand{font-size:1.05rem}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logo.png" alt="">Haraya Dev</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Where imagination becomes <span>innovation.</span></h1>
+        <p class="lede">Haraya Dev is a three-person freelance team in General Santos City. We build games, mobile apps and websites, and we test everything before it reaches you.</p>
+        <div class="cta">
+          <a class="btn primary" href="#work">See our work</a>
+          <a class="btn ghost" href="#contact">Hire us</a>
+        </div>
+      </div>
+      <img src="logo.png" alt="Haraya Dev logo: a game controller on blue waves, with a gold star and orbit ring">
+    </div>
+    <div class="facts">
+      <div><b>3</b><span>team members</span></div>
+      <div><b>3</b><span>services</span></div>
+      <div><b>2</b><span>games built</span></div>
+      <div><b>BSIT</b><span>currently enrolled</span></div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head"><h2>What we build</h2><p class="lede">Choose one service or combine them. Every project has a developer and a QA tester assigned.</p></div>
+      <div class="cards">
+        <article class="card"><span class="tag">Games</span><h3>Game development</h3><p>2D and 3D games with working controls, menus and levels, built for desktop or mobile.</p></article>
+        <article class="card"><span class="tag">Mobile</span><h3>Mobile apps</h3><p>Apps designed for small screens, tested on real devices before handover.</p></article>
+        <article class="card"><span class="tag">Web</span><h3>Websites</h3><p>Responsive sites and portfolios for shops, freelancers and organizations.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head"><h2>Selected work</h2><p class="lede">Two games we built. CSSim is our school capstone.</p></div>
+
+      <article class="project">
+        <div class="thumb" role="img" aria-label="Placeholder artwork for BotBlitz">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#0b0b3a"/><circle cx="320" cy="60" r="90" fill="#12124d"/><rect x="120" y="90" width="160" height="130" rx="22" fill="#4a8df0"/><rect x="145" y="120" width="110" height="46" rx="12" fill="#010125"/><circle cx="175" cy="143" r="9" fill="#f6b64a"/><circle cx="225" cy="143" r="9" fill="#f6b64a"/><rect x="170" y="186" width="60" height="10" rx="5" fill="#010125"/><rect x="194" y="62" width="12" height="30" fill="#4a8df0"/><circle cx="200" cy="56" r="9" fill="#f6b64a"/><rect x="92" y="130" width="22" height="50" rx="8" fill="#2f5fb8"/><rect x="286" y="130" width="22" height="50" rx="8" fill="#2f5fb8"/></svg>
+        </div>
+        <div class="meta">
+          <div class="chips"><span class="chip">3D platformer</span><span class="chip">Unity</span></div>
+          <h3>BotBlitz Dash</h3>
+          <p>BotBlitz Dash is a Unity 3D platformer starring small robots. The campaign has 20 levels full of turns, obstacles and secret routes, and beating it unlocks Overclock Mode, a harder New Game+. In Versus, players fight in arenas, grabbing each other and throwing them off the edge with power-up cards and shield bubbles. An Arcade area has its own scenes, seasonal events change the menu music and arenas, and the shop sells limited-time hats and outfits. Online multiplayer and leaderboards are planned next.</p>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="thumb" role="img" aria-label="Placeholder artwork for CSSim">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#0b0b3a"/><rect x="70" y="60" width="260" height="150" rx="12" fill="#12124d" stroke="#4a8df0" stroke-width="4"/><rect x="88" y="78" width="224" height="114" rx="6" fill="#010125"/><path d="M104 170h40v-30h40v-24h50v40h60" stroke="#f6b64a" stroke-width="4" fill="none"/><circle cx="144" cy="140" r="6" fill="#4a8df0"/><circle cx="184" cy="116" r="6" fill="#4a8df0"/><circle cx="234" cy="156" r="6" fill="#4a8df0"/><rect x="170" y="210" width="60" height="14" fill="#2f5fb8"/><rect x="140" y="224" width="120" height="10" rx="5" fill="#4a8df0"/></svg>
+        </div>
+        <div class="meta">
+          <div class="chips"><span class="chip hot">Capstone</span><span class="chip">Simulation</span><span class="chip">Unity</span></div>
+          <h3>CSSim</h3>
+          <p>A computer systems servicing simulation game built in Unity 6. Players take on repair jobs, shop for parts, assemble a PC, set up the BIOS and install Windows, then run their own service business and sit a final assessment.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <div class="sec-head"><h2>The team</h2><p class="lede">Three recent Diploma in Computer Technology graduates, now taking up BS Information Technology.</p></div>
+      <div class="team">
+        <article class="member">
+          <div class="avatar">AA<img src="avenido.jpg" alt="Photo of Angel Mae V. Avenido" onerror="this.remove()"></div>
+          <h3>Angel Mae V. Avenido</h3>
+          <span class="role">Lead Developer</span>
+          <ul><li>NC II Computer Systems Servicing</li><li>NC III Visual Graphic Design</li><li>Certificate of Training in Broadband Installation</li><li>TESDA Data Collection and Annotation (Level II)</li><li>Diploma in Computer Technology</li></ul>
+        </article>
+        <article class="member">
+          <div class="avatar">CB<img src="baya.jpg" alt="Photo of Christine S. Baya" onerror="this.remove()"></div>
+          <h3>Christine S. Baya</h3>
+          <span class="role">Quality Assurance</span>
+          <ul><li>NC II Computer Systems Servicing</li><li>NC III Visual Graphic Design</li><li>Certificate of Training in Broadband Installation</li><li>TESDA Data Collection and Annotation (Level II)</li><li>Diploma in Computer Technology</li></ul>
+        </article>
+        <article class="member">
+          <div class="avatar">CS<img src="simbajon.jpg" alt="Photo of Charish P. Simbajon" onerror="this.remove()"></div>
+          <h3>Charish P. Simbajon</h3>
+          <span class="role">Developer</span>
+          <ul><li>NC II Computer Systems Servicing</li><li>NC III Visual Graphic Design</li><li>Certificate of Training in Broadband Installation</li><li>TESDA AI Prompting certificate</li><li>Diploma in Computer Technology</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head"><h2>How we work</h2></div>
+      <ol class="steps">
+        <li><h3>Brief</h3><p>We confirm your goals, budget and deadline.</p></li>
+        <li><h3>Quote</h3><p>You get a written price and schedule before work begins.</p></li>
+        <li><h3>Build and test</h3><p>Our developers build it and our QA tester checks every release.</p></li>
+        <li><h3>Handover</h3><p>Final files, access details and a short guide to maintain it.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <h2>Have an idea? Let's build it.</h2>
+        <p>Message our Facebook page or call us. We are based in General Santos City and take freelance work.</p>
+        <div class="alt">
+          <span><b>Phone</b> 0938 185 6354</span>
+          <span><b>Facebook</b> <a href="https://www.facebook.com/haraya.dev" target="_blank" rel="noopener">Haraya Dev</a></span>
+          <span><b>Based in</b> General Santos City</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">&copy; 2026 Haraya Dev. Where imagination becomes innovation.</div></footer>
+</body>
+</html>
